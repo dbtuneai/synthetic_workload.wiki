@@ -7,25 +7,25 @@ This guide explains how to tune the configuration of PostgreSQL in one of the sy
 This synthetic workload guide is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This guide focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this guide. 
 
 
-Setting up a self-managed instance with BenchBase	3
-Step 1: Create a cloud instance	3
-AWS EC2	3
-Azure VM	3
-Other cloud providers	3
-Step 2: Clone synthetic workload repo	3
-Step 3: Mounting the disk	3
-AWS EC2	4
-Azure VM	4
-Step 4: Run the setup script	4
-Step 5: Terminal multiplexer	5
-Step 6: Edit the BenchBase config file	5
-Step 7: Load synthetic data	5
-Step 8: Run the synthetic workload	6
-Step 9: Detach the terminal	6
-Step 10: Workload warmup	6
-Start the tuning session with DBtune	6
-Should I tune for throughput or query runtime?	7
-Choosing the BenchBase benchmark	7
+**Setting up a self-managed instance with BenchBase	3**
+> > > > > > > > > Step 1: Create a cloud instance	3
+> > > > > > > > > > AWS EC2	                        3
+> > > > > > > > > > Azure VM	                        3
+> > > > > > > > > > Other cloud providers	        3
+> > > > > > > > > Step 2: Clone synthetic workload repo	3
+> > > > > > > > > Step 3: Mounting the disk	        3
+> > > > > > > > > > AWS EC2	4
+> > > > > > > > > > Azure VM	4
+> > > > > > > > > Step 4: Run the setup script	4
+> > > > > > > > > Step 5: Terminal multiplexer	5
+> > > > > > > > > Step 6: Edit the BenchBase config file	5
+> > > > > > > > > Step 7: Load synthetic data	5
+> > > > > > > > > Step 8: Run the synthetic workload	6
+> > > > > > > > > Step 9: Detach the terminal	6
+> > > > > > > > > Step 10: Workload warmup	6
+**Start the tuning session with DBtune	6**
+**Should I tune for throughput or query runtime?	7**
+**Choosing the BenchBase benchmark	7**
 Setting up a self-managed instance with BenchBase
 Step 1: Create a cloud instance
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. 
