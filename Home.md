@@ -8,24 +8,24 @@ This synthetic workload guide is separate from the DBtune [user guide](https://a
 
 
 **Setting up a self-managed instance with BenchBase	3**
-> > > > > > > > > Step 1: Create a cloud instance	3
-> > > > > > > > > > AWS EC2	                        3
-> > > > > > > > > > Azure VM	                        3
-> > > > > > > > > > Other cloud providers	        3
-> > > > > > > > > Step 2: Clone synthetic workload repo	3
-> > > > > > > > > Step 3: Mounting the disk	        3
-> > > > > > > > > > AWS EC2	4
-> > > > > > > > > > Azure VM	4
-> > > > > > > > > Step 4: Run the setup script	4
-> > > > > > > > > Step 5: Terminal multiplexer	5
-> > > > > > > > > Step 6: Edit the BenchBase config file	5
-> > > > > > > > > Step 7: Load synthetic data	5
-> > > > > > > > > Step 8: Run the synthetic workload	6
-> > > > > > > > > Step 9: Detach the terminal	6
-> > > > > > > > > Step 10: Workload warmup	6
-**Start the tuning session with DBtune	6**
-**Should I tune for throughput or query runtime?	7**
-**Choosing the BenchBase benchmark	7**
+Step 1: Create a cloud instance	3
+> AWS EC2	                        3<br />
+> Azure VM	                        3<br />
+> Other cloud providers	        3<br />
+Step 2: Clone synthetic workload repo	3<br />
+Step 3: Mounting the disk	        3<br />
+> AWS EC2	4<br />
+> Azure VM	4<br />
+Step 4: Run the setup script	4<br />
+Step 5: Terminal multiplexer	5<br />
+Step 6: Edit the BenchBase config file	5<br />
+Step 7: Load synthetic data	5<br />
+Step 8: Run the synthetic workload	6<br />
+Step 9: Detach the terminal	6<br />
+Step 10: Workload warmup	6<br />
+**Start the tuning session with DBtune	6**<br />
+**Should I tune for throughput or query runtime?	7**<br />
+**Choosing the BenchBase benchmark	7**<br />
 Setting up a self-managed instance with BenchBase
 Step 1: Create a cloud instance
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. 
