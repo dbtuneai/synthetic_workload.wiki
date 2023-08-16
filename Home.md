@@ -25,7 +25,8 @@ This synthetic workload guide is separate from the DBtune [user guide](https://a
 > Step 10: Workload warmup	6<br />
 > **Start the tuning session with DBtune	6**<br />
 > **Should I tune for throughput or query runtime?	7**<br />
-> **Choosing the BenchBase benchmark	7**<br />
+> **Choosing the BenchBase benchmark	7**<br /><br />
+
 Setting up a self-managed instance with BenchBase
 Step 1: Create a cloud instance
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. 
