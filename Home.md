@@ -7,8 +7,8 @@ This guide explains how to tune the configuration of PostgreSQL in one of the sy
 This synthetic workload guide is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This guide focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this guide. 
 
 
-**Setting up a self-managed instance with BenchBase	3**
-Step 1: Create a cloud instance	3
+**Setting up a self-managed instance with BenchBase	3**<br />
+Step 1: Create a cloud instance	3<br />
 > AWS EC2	                        3<br />
 > Azure VM	                        3<br />
 > Other cloud providers	        3<br />
