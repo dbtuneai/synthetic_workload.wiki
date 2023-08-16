@@ -7,26 +7,26 @@ This guide explains how to tune the configuration of PostgreSQL in one of the sy
 This synthetic workload guide is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This guide focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this guide. 
 
 
-### Setting up a self-managed instance with BenchBase &nbsp;&nbsp;&nbsp;3<br /><br />
-* Step 1: Create a cloud instance&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-  * AWS EC2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-  * Azure VM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-  * Other cloud providers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-* Step 2: Clone synthetic workload repo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-* Step 3: Mounting the disk&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3<br />
-  * AWS EC2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br />
-  * Azure VM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br />
-* Step 4: Run the setup script&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4<br />
-* Step 5: Terminal multiplexer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br />
-* Step 6: Edit the BenchBase config file&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br />
-* Step 7: Load synthetic data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5<br />
-* Step 8: Run the synthetic workload&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br />
-* Step 9: Detach the terminal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br />
-* Step 10: Workload warmup&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br />
+### Setting up a self-managed instance with BenchBase 3<br /><br />
+* Step 1: Create a cloud instance 3<br />
+  * AWS EC2 3<br />
+  * Azure VM 3<br />
+  * Other cloud providers 3<br />
+* Step 2: Clone synthetic workload repo 3<br />
+* Step 3: Mounting the disk 3<br />
+  * AWS EC2 4<br />
+  * Azure VM 4<br />
+* Step 4: Run the setup script 4<br />
+* Step 5: Terminal multiplexer 5<br />
+* Step 6: Edit the BenchBase config file 5<br />
+* Step 7: Load synthetic data 5<br />
+* Step 8: Run the synthetic workload 6<br />
+* Step 9: Detach the terminal 6<br />
+* Step 10: Workload warmup 6<br />
 
-**Start the tuning session with DBtune&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6<br />
-**Should I tune for throughput or query runtime?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br />
-**Choosing the BenchBase benchmark&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7<br /><br />
+**Start the tuning session with DBtune 6**<br />
+**Should I tune for throughput or query runtime? 7**<br />
+**Choosing the BenchBase benchmark 7**<br /><br />
 
 ## Setting up a self-managed instance with BenchBase<br />
 ### Step 1: Create a cloud instance<br />
@@ -54,11 +54,11 @@ Add the name of the disk you want the database on as an environment variable, so
 On a type-d instance, such as m5d.xlarge, this will be nvme1n1. Run:
 export VAR=nvme1n1<br />
 #### Azure VM<br />
-Run the command: 
-lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"
+Run the command: <br />
+`lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br /><br />
 and from the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
-Then run the command: 
-
+![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
+<br /><br />Then run the command: <br />
 `export VAR={name_of_disk}`
 
 ### Step 4: Run the setup script<br />
