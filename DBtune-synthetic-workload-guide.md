@@ -92,15 +92,5 @@ Detach the terminal after starting the workload using this command:
 ### Step 10: Workload warmup
 Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the BenchBase workload — Real-world workloads wouldn't need this warmup period. 
 
-
-# Start the tuning session with DBtune
-Create and log in on your account at [app.dbtune.ai](https://app.dbtune.ai/). Follow the instructions in the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) at the top left of the screen to set up and start a tuning session.
-
-
-## Should I tune for throughput or query runtime?
-With DBtune you can tune configuration parameters either to optimize overall throughput or to optimize the average query runtime. Note that typically, improving one optimization target will also benefit the other target. However, this choice allows the DBtune optimizer to focus on one optimization objective and provide the best solution for that given optimization target. The three benchmarks we have pre-configured can be tuned both for throughput and for average query runtime.
-
-* Choose throughput if your machine/workload is hitting a bottleneck and, in other words, an increased workload wouldn’t lead to increased overall throughput. This option can help you to increase the overall throughput of your workload.
-* Choose average query runtime if your workload is composed of complex queries and you wish to reduce the average runtime of one query. The query runtime can improve even if the machine/workload is not bottlenecked as intensely.
-
-For more information on which optimization objective to choose please refer to the "How to get started" section in the [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). 
+### Next step: 
+[Start a tuning session with DBtune](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
