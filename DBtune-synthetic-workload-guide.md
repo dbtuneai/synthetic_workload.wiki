@@ -1,0 +1,106 @@
+We walk you through how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). It describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with DBtune. The estimated time to set up a tuning session is 30 minutes. 
+
+This wiki is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
+
+## Setting up a self-managed instance with BenchBase<br />
+### Step 1: Create a cloud instance<br />
+Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. <br />
+#### AWS EC2
+We recommend creating an _m5d.xlarge_ instance.<br />
+ 
+#### Azure VM
+We recommend creating a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the Create and attach a new disk option with disk tier _P15_, which includes a Storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
+
+#### Other cloud providers
+Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.
+
+### Step 2: Clone synthetic workload repo<br />
+Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
+
+
+`git clone https://github.com/dbtuneai/synthetic_workload.git`
+
+### Step 3: Mounting the disk<br />
+Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
+
+#### AWS EC2
+On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:`export VAR=nvme1n1`.<br />
+
+#### Azure VM<br />
+Run the command: <br />
+`lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br /><br />
+and from the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
+![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
+<br /><br />Then run the command: <br />
+`export VAR={name_of_disk}`
+
+### Step 4: Run the setup script<br />
+Run the setup script for Ubuntu or Debian from the synthetic_workload folder: 
+
+`cd synthetic_workload`<br />
+`source setup_{os}.sh`
+
+This script automates the following steps:<br />
+* Mount the specified disk to a directory.
+* Install relevant packages for the benchmark.
+* Install PostgreSQL 14.
+* Install the BenchBase benchmarking suite.
+* Move the loader script, the runner script and the pre-configured config files into the BenchBase folder.
+* Copy the PostgreSQL data directory to the mounted directory and configures the PostgreSQL parameter data_directory accordingly.
+* Configure the PostgreSQL parameter _max_connections_.
+* Create a PostgreSQL user.
+
+### Step 5: Terminal multiplexer<br />
+Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
+
+`screen`
+
+These are some helpful terminal multiplexer commands:
+
+`screen -ls (to list all the screens)`<br />
+`screen -r {id} (to attach the screen)`<br />
+`ctrl-a + ctrl-d (to detach the screen)`<br />
+
+### Step 6: Edit the BenchBase config file
+Edit the BenchBase config file for the benchmark you want to use: 
+
+`nano benchbase-postgres/config/postgres/sample_{benchmark}_config.xml`
+
+Guidelines for choosing the benchmark setting and for deciding the tuning target, as well as comments on all the available benchmarks in BenchBase can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using one of the following benchmarks in order of preference:
+* _resourcestresser_, 
+* _epinions_, 
+* _chbenchmark_.  
+
+The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2x larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. 
+
+### Step 7: Load synthetic data
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the setup.sh script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load, _epinions_ ~28 hours and _chbenchmark_ ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. 
+
+`cd benchbase-postgres`<br />
+`python loader.py --benchmark {benchmark}`
+
+### Step 8: Run the synthetic workload 
+Run the following command from the _benchbase-postgres_ folder: 
+
+`python runner.py --benchmark {benchmark}`
+
+### Step 9: Detach the terminal
+Detach the terminal after starting the workload using this command: 
+
+`press Ctrl-a + Ctrl-d`
+
+### Step 10: Workload warmup
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the BenchBase workload — Real-world workloads wouldn't need this warmup period. 
+
+
+# Start the tuning session with DBtune
+Create and log in on your account at [app.dbtune.ai](https://app.dbtune.ai/). Follow the instructions in the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) at the top left of the screen to set up and start a tuning session.
+
+
+## Should I tune for throughput or query runtime?
+With DBtune you can tune configuration parameters either to optimize overall throughput or to optimize the average query runtime. Note that typically, improving one optimization target will also benefit the other target. However, this choice allows the DBtune optimizer to focus on one optimization objective and provide the best solution for that given optimization target. The three benchmarks we have pre-configured can be tuned both for throughput and for average query runtime.
+
+* Choose throughput if your machine/workload is hitting a bottleneck and, in other words, an increased workload wouldn’t lead to increased overall throughput. This option can help you to increase the overall throughput of your workload.
+* Choose average query runtime if your workload is composed of complex queries and you wish to reduce the average runtime of one query. The query runtime can improve even if the machine/workload is not bottlenecked as intensely.
+
+For more information on which optimization objective to choose please refer to the "How to get started" section in the [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). 
