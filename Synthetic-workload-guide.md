@@ -1,48 +1,23 @@
 # DBtune synthetic workload guide
-Updated 2023/08/14
 
+We explain how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). It describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with DBtune. The estimated time to set up a tuning session is 30 minutes. 
 
-This guide explains how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). It describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with DBtune. The estimated time to set up a tuning session is 30 minutes. 
-
-This synthetic workload guide is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This guide focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this guide. 
-
-
-### Setting up a self-managed instance with BenchBase 3<br /><br />
-* Step 1: Create a cloud instance 3<br />
-  * AWS EC2 3<br />
-  * Azure VM 3<br />
-  * Other cloud providers 3<br />
-* Step 2: Clone synthetic workload repo 3<br />
-* Step 3: Mounting the disk 3<br />
-  * AWS EC2 4<br />
-  * Azure VM 4<br />
-* Step 4: Run the setup script 4<br />
-* Step 5: Terminal multiplexer 5<br />
-* Step 6: Edit the BenchBase config file 5<br />
-* Step 7: Load synthetic data 5<br />
-* Step 8: Run the synthetic workload 6<br />
-* Step 9: Detach the terminal 6<br />
-* Step 10: Workload warmup 6<br />
-
-**Start the tuning session with DBtune 6**<br />
-**Should I tune for throughput or query runtime? 7**<br />
-**Choosing the BenchBase benchmark 7**<br /><br />
+This wiki is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
 
 ## Setting up a self-managed instance with BenchBase<br />
 ### Step 1: Create a cloud instance<br />
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. <br />
 #### AWS EC2
-We recommend creating an m5d.xlarge instance.<br />
+We recommend creating an _m5d.xlarge_ instance.<br />
  
 #### Azure VM
-We recommend creating a Standard_D4s_v3 instance with an added SSD on Microsoft Azure.<br />
-Attach a disk by selecting the Create and attach a new disk option with disk tier P15, which includes a Storage type called Premium SSD LRS, size of 256 GB and Max IOPS 1100. 
+We recommend creating a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the Create and attach a new disk option with disk tier P15, which includes a Storage type called Premium SSD LRS, size of 256 GB and Max IOPS 1100. 
 
 #### Other cloud providers
-Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this guide.
+Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.
 
 ### Step 2: Clone synthetic workload repo<br />
-Clone DBtune's synthetic workload repo on your cloud instance — Input your GitHub username and personal access token when prompted to. This repo supports instructions for both AWS EC2 and Azure VM.
+Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
 
 
 `git clone https://github.com/dbtuneai/synthetic_workload.git`
@@ -51,8 +26,8 @@ Clone DBtune's synthetic workload repo on your cloud instance — Input your Git
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
-On a type-d instance, such as m5d.xlarge, this will be nvme1n1. Run:
-export VAR=nvme1n1<br />
+On a type-d instance, such as _m5d.xlarge_, this will be nvme1n1. Run:
+`export VAR=nvme1n1`.<br />
 #### Azure VM<br />
 Run the command: <br />
 `lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br /><br />
@@ -98,10 +73,10 @@ Guidelines for choosing the benchmark setting and for deciding the tuning target
 * epinions, 
 * chbenchmark.  
 
-The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., m5d.xlarge for AWS EC2 or Standard_D4s_v3 for Azure VM, you must configure the parameter scalefactor accordingly so that the database is significantly larger (e.g., at least 2x larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for Epinions), which will work well with m5d.xlarge. The total database size scales linearly with scalefactor. 
+The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter scalefactor accordingly so that the database is significantly larger (e.g., at least 2x larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for Epinions), which will work well with _m5d.xlarge_. The total database size scales linearly with scalefactor. 
 
 ### Step 7: Load synthetic data
-Run the following command from the benchbase-postgres folder, which was created when you ran the setup.sh script. On EC2 m5d.xlarge with our pre-configured settings resourcestresser takes ~30 minutes to load, epinions ~28 hours and chbenchmark ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. 
+Run the following command from the benchbase-postgres folder, which was created when you ran the setup.sh script. On EC2 _m5d.xlarge_ with our pre-configured settings resourcestresser takes ~30 minutes to load, epinions ~28 hours and chbenchmark ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. 
 
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark}`
@@ -144,7 +119,7 @@ The DBtune service helps to identify bottlenecks of PostgreSQL database instance
 * Have a noisy but roughly constant performance trend:
   * The workload stays the same or with minor changes during the tuning. This is the case in real-world workloads which are for example day-time workloads or night-time workloads, where the workload is expected to stay roughly unchanged during those time windows, e.g., day, night.
 
-The ResourceStresser, Epinions, and CH-benCHmark benchmarks all follow these guidelines. We recommend using one of the three pre-configured settings included in our synthetic workload repo for these three benchmarks. When running on an EC2 m5d.xlarge instance no change is required. If you are running on Azure Standard_D4s_v3 with the P15 tier attached disk no benchmark configuration changes are needed for ResourceStresser but we didn't explore the other benchmarks enough to make a firm recommendation.  
+The ResourceStresser, Epinions, and CH-benCHmark benchmarks all follow these guidelines. We recommend using one of the three pre-configured settings included in our synthetic workload repo for these three benchmarks. When running on an EC2 _m5d.xlarge_ instance no change is required. If you are running on Azure _Standard_D4s_v3_ with the P15 tier attached disk no benchmark configuration changes are needed for ResourceStresser but we didn't explore the other benchmarks enough to make a firm recommendation.  
 
 1. **ResourceStresser:**: Scalefactor 80,000, terminals 50, weights [0,0,50,50,0,0]. These settings make this benchmark I/O heavy. It loads in 30 minutes. We recommend letting it run for one hour so that the TPS stabilizes, before starting the tuning session. The database size is initially 40 GB. This benchmark is used to stress either CPU, I/O or lock contention, depending on how you configure the weights.
 2. **Epinions:** Scalefactor 10,000, terminals 50. This benchmark takes ~26 hours to load — The database size here is 80 GB. This benchmark models an old social network platform and consists of nine different query types.
@@ -156,7 +131,7 @@ All other benchmarks implemented in BenchBase have some issues that make them le
 * **Twitter** — This benchmark will create a large number of locks which use up a lot of the RAM. DBtune will automatically predict a potential crash and change the configuration of the instance to avoid the machine crashing, so this benchmark is technically safe to use. However, it lowers the utility of tuning some of the configuration knobs since much less RAM is available to be allocated to other important PostgreSQL functions. <br />
 * **TPC-C** — TPC-C benefits from DBtune tuning but the throughput degrades over time which means that it doesn't follow the properties of a suitable benchmark as described above.<br />
 * **Smallbank** — Similar behavior as TPC-C.<br />
-* **TPC-H** — TPC-H is suitable to be tuned for query runtime. It takes 20 hours to load to 40 GB on an m5d.xlarge instance.<br />
+* **TPC-H** — TPC-H is suitable to be tuned for query runtime. It takes 20 hours to load to 40 GB on an _m5d.xlarge_ instance.<br />
 * **TATP** — Too simple.<br />
 * **Hyadapt** — Not consistent enough. There is no documentation available. <br />
 * **Wikipedia** — Too simple. Some headroom is available when tuned for query runtime.<br />
