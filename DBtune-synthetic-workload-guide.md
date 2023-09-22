@@ -109,7 +109,7 @@ Loading the data using the benchbase takes a lot of time, In order to speed up t
 `sudo apt-get install awscli -y`  
 * Configure awscli on the EC2 instance by provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step using the following command.
 
-`aws configure` 
+`sudo aws configure` 
 
 Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands
 
