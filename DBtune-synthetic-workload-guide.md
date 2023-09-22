@@ -79,7 +79,7 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark}`
-#### Option 2
+#### Option 2 (Available for resourcestresser only)
 Loading the data using the benchbase takes a lot of time, In order to speed up the process we have created the snapshot of the resourcestresser benchmark and stored it on s3. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
 * Create the following S3 access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)
 
