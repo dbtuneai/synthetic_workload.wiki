@@ -81,15 +81,30 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 `python loader.py --benchmark {benchmark}`
 #### Option 2
 Loading the data using the benchbase takes a lot of time, In order to speed up the process we have created the snapshot of the resourcestresser benchmark and stored it on s3. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
-* Create an IAM user in your AWS account. [How to create IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use)
-* Grant S3ListBucket and S3GetObject permission to that user. 
+* Create the following S3 access policy:
+`{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::benchmarks-sql-dump/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "s3:ListBucket",
+            "Resource": "arn:aws:s3:::benchmarks-sql-dump"
+        }
+    ]
+}`
+* Create an IAM user in your AWS account and attach the above created policy to grant S3ListBucket and S3GetObject permission to that user. [How to create IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use)
 * Create AWS ACCESS ID and AWS ACCESS KEY for the user created in the last step [How to create aws access key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use)
 
 * Install awscli on the EC2 instance using the following command
-`sudo apt-get install awscli`  
+`sudo apt-get install awscli -y`  
 * Configure awscli on the EC2 instance using the `aws configure` command and provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step.
 
-Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following command
+Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands
 
 `sudo service postgresql stop`<br />
 `aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
