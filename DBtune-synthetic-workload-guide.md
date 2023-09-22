@@ -98,7 +98,8 @@ Loading the data using the benchbase takes a lot of time, In order to speed up t
             "Resource": "arn:aws:s3:::benchmarks-sql-dump"
         }
     ]
-}```
+}
+json```
 * Create an IAM user in your AWS account and attach the above created policy to grant S3ListBucket and S3GetObject permission to that user. [How to create IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use)
 * Create AWS ACCESS ID and AWS ACCESS KEY for the user created in the last step [How to create aws access key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use)
 
