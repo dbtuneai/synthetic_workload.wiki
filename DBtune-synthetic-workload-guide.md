@@ -109,9 +109,13 @@ Loading the data using the benchbase takes a lot of time, In order to speed up t
 
 Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands
 
-`sudo service postgresql stop`<br />
-`aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
-`sudo service postgresql start`
+```
+sudo service postgresql stop
+aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
+sudo service postgresql start
+sudo chmod -R 750 /mnt/data/postgresql
+sudo chown -R postgres:postgres /mnt/data/postgresql`
+```
 
 ### Step 8: Run the synthetic workload 
 Run the following command from the _benchbase-postgres_ folder: 
