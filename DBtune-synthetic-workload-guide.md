@@ -111,7 +111,7 @@ Now you are ready to copy the snapshot from S3 to the EC2 instance simply by run
 
 ```
 sudo service postgresql stop
-aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
+sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
 sudo service postgresql start
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql`
