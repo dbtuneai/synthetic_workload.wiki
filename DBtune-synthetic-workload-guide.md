@@ -85,11 +85,13 @@ Loading the data using the benchbase takes a lot of time, In order to speed up t
 * Create AWS ACCESS ID and AWS ACCESS KEY for the user created in the last step
 * Install awscli on the EC2 instance using the following command
 `sudo apt-get install awscli`  
-* Configure awscli on the EC2 instance using the `aws configure` command and provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step.<br />
-Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following command<br />
-`sudo service postgresql stop
-aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
-sudo service postgresql start`
+* Configure awscli on the EC2 instance using the `aws configure` command and provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step.
+
+Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following command
+
+`sudo service postgresql stop`<br />
+`aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
+`sudo service postgresql start`
 
 ### Step 8: Run the synthetic workload 
 Run the following command from the _benchbase-postgres_ folder: 
