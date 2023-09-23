@@ -28,9 +28,10 @@ On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so 
 #### Azure VM
 Run the command: <br />
 `lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br />
-From the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
+From the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br />
 ![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
-<br /><br />Then run the command: <br />
+<br />
+Then run the command: <br />
 `export VAR={name_of_disk}`<br /><br />
 
 ### Step 4: Run the setup script
@@ -42,7 +43,7 @@ This script automates the following steps:<br />
 * Mount the specified disk to a directory.
 * Install relevant packages for the benchmark.
 * Install PostgreSQL 14.
-* Install the BenchBase benchmarking suite.
+* Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
 * Move the loader script, the runner script and the pre-configured config files into the BenchBase folder.
 * Copy the PostgreSQL data directory to the mounted directory and configures the PostgreSQL parameter data_directory accordingly.
 * Configure the PostgreSQL parameter _max_connections_.
@@ -61,7 +62,7 @@ These are some helpful terminal multiplexer commands:<br />
 Edit the BenchBase config file for the benchmark you want to use: <br />
 `nano benchbase-postgres/config/postgres/sample_{benchmark}_config.xml`
 
-Guidelines for choosing the benchmark setting and for deciding the tuning target, as well as comments on all the available benchmarks in BenchBase can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using one of the following benchmarks in order of preference:
+Guidelines for choosing the benchmark setting and for deciding the tuning target, as well as comments on all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using one of the following benchmarks in order of preference:
 * _resourcestresser_, 
 * _epinions_, 
 * _chbenchmark_.  
@@ -75,7 +76,7 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 `python loader.py --benchmark {benchmark}`
 
 #### Option 2 (available for resourcestresser only)
-Loading the data using the benchbase takes a lot of time, In order to speed up the process we have created the snapshot of the resourcestresser benchmark and stored it on s3. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
+Loading the data using benchbase is time consuming. To speed up the process we have created a snapshot of the resourcestresser benchmark and stored it on _s3_. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
 * Create the following S3 access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)<br />
 ```json
 {
@@ -122,7 +123,7 @@ Detach the terminal after starting the workload using this command: <br />
 `press Ctrl-a + Ctrl-d`<br /><br />
 
 ### Step 10: Workload warmup
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the BenchBase workload — Real-world workloads wouldn't need this warmup period. <br /><br />
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads wouldn't need this warmup period. <br /><br />
 
 ### Next step: 
 [Start a tuning session with DBtune](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
