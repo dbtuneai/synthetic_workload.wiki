@@ -76,8 +76,8 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 `python loader.py --benchmark {benchmark}`
 
 #### Option 2 (available for resourcestresser only)
-Loading the data using benchbase is time consuming. To speed up the process we have created a snapshot of the resourcestresser benchmark and stored it on _s3_. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
-* Create the following S3 access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)<br />
+Loading the data using benchbase is time consuming. To speed up the process we have created a snapshot of the resourcestresser benchmark and stored it on _S3_. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
+* Create the following _S3_ access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)<br />
 ```json
 {
     "Version": "2012-10-17",
@@ -104,7 +104,7 @@ Loading the data using benchbase is time consuming. To speed up the process we h
 * Configure _awscli_ on the EC2 instance by provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step using the following command.<br />
 `sudo aws configure` 
 
-Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands<br />
+Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the following commands<br />
 ```
 sudo service postgresql stop
 sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
