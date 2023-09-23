@@ -3,7 +3,7 @@ We walk you through how to tune the configuration of PostgreSQL in one of the sy
 This wiki is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
 
 ## Setting up a self-managed instance with BenchBase<br />
-### Step 1: Create a cloud instance<br />
+### Step 1: Create a cloud instance
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. <br />
 #### AWS EC2
 We suggest launching an _m5d.xlarge_ instance for this task.<br />
@@ -19,7 +19,7 @@ Clone DBtune's synthetic workload repo on your cloud instance. This repo support
 
 `git clone https://github.com/dbtuneai/synthetic_workload.git`<br /><br />
 
-### Step 3: Mounting the disk<br />
+### Step 3: Mounting the disk
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
@@ -31,9 +31,9 @@ Run the command: <br />
 and from the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
 ![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
 <br /><br />Then run the command: <br />
-`export VAR={name_of_disk}`
+`export VAR={name_of_disk}`<br /><br />
 
-### Step 4: Run the setup script<br />
+### Step 4: Run the setup script
 Run the setup script for Ubuntu or Debian from the synthetic_workload folder: 
 
 `cd synthetic_workload`<br />
@@ -47,9 +47,9 @@ This script automates the following steps:<br />
 * Move the loader script, the runner script and the pre-configured config files into the BenchBase folder.
 * Copy the PostgreSQL data directory to the mounted directory and configures the PostgreSQL parameter data_directory accordingly.
 * Configure the PostgreSQL parameter _max_connections_.
-* Create a PostgreSQL user.
+* Create a PostgreSQL user.<br /><br />
 
-### Step 5: Terminal multiplexer<br />
+### Step 5: Terminal multiplexer
 Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
 
 `screen`
@@ -58,7 +58,7 @@ These are some helpful terminal multiplexer commands:
 
 `screen -ls (to list all the screens)`<br />
 `screen -r {id} (to attach the screen)`<br />
-`ctrl-a + ctrl-d (to detach the screen)`<br />
+`ctrl-a + ctrl-d (to detach the screen)`<br /><br />
 
 ### Step 6: Edit the BenchBase config file
 Edit the BenchBase config file for the benchmark you want to use: 
@@ -70,7 +70,7 @@ Guidelines for choosing the benchmark setting and for deciding the tuning target
 * _epinions_, 
 * _chbenchmark_.  
 
-The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2x larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. 
+The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2x larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. <br /><br />
 
 ### Step 7: Load synthetic data
 #### Option 1
@@ -118,20 +118,20 @@ sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/p
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
-```
+```<br /><br />
 
 ### Step 8: Run the synthetic workload 
 Run the following command from the _benchbase-postgres_ folder: 
 
-`python runner.py --benchmark {benchmark}`
+`python runner.py --benchmark {benchmark}`<br /><br />
 
 ### Step 9: Detach the terminal
 Detach the terminal after starting the workload using this command: 
 
-`press Ctrl-a + Ctrl-d`
+`press Ctrl-a + Ctrl-d`<br /><br />
 
 ### Step 10: Workload warmup
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the BenchBase workload — Real-world workloads wouldn't need this warmup period. 
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the BenchBase workload — Real-world workloads wouldn't need this warmup period. <br /><br />
 
 ### Next step: 
 [Start a tuning session with DBtune](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
