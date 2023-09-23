@@ -15,16 +15,14 @@ We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft
 Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
 
 ### Step 2: Clone synthetic workload repo
-Clone this repo on your cloud instance — The repo supports instructions for both AWS EC2 and Azure VM.
-
+Clone this repo on your cloud instance — The repo supports instructions for both AWS EC2 and Azure VM.<br />
 `git clone https://github.com/dbtuneai/synthetic_workload.git`<br /><br />
 
 ### Step 3: Mounting the disk
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
-On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:
-
+On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:<br />
 `export VAR=nvme1n1`<br />
 
 #### Azure VM
@@ -36,8 +34,7 @@ From the output check the name of the unmounted disk, i.e., sdc in this screensh
 `export VAR={name_of_disk}`<br /><br />
 
 ### Step 4: Run the setup script
-Run the setup script for Ubuntu or Debian from the synthetic_workload folder: 
-
+Run the setup script for Ubuntu or Debian from the synthetic_workload folder: <br />
 `cd synthetic_workload`<br />
 `source setup_{os}.sh`
 
@@ -52,19 +49,16 @@ This script automates the following steps:<br />
 * Create a PostgreSQL user.<br /><br />
 
 ### Step 5: Terminal multiplexer
-Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
-
+Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. <br />
 `screen`
 
-These are some helpful terminal multiplexer commands:
-
+These are some helpful terminal multiplexer commands:<br />
 `screen -ls (to list all the screens)`<br />
 `screen -r {id} (to attach the screen)`<br />
 `ctrl-a + ctrl-d (to detach the screen)`<br /><br />
 
 ### Step 6: Edit the BenchBase config file
-Edit the BenchBase config file for the benchmark you want to use: 
-
+Edit the BenchBase config file for the benchmark you want to use: <br />
 `nano benchbase-postgres/config/postgres/sample_{benchmark}_config.xml`
 
 Guidelines for choosing the benchmark setting and for deciding the tuning target, as well as comments on all the available benchmarks in BenchBase can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using one of the following benchmarks in order of preference:
@@ -76,15 +70,13 @@ The repo comes pre-configured with the config files for these benchmarks. If you
 
 ### Step 7: Load synthetic data
 #### Option 1
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the setup.sh script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load, _epinions_ ~28 hours and _chbenchmark_ ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. 
-
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the setup.sh script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load, _epinions_ ~28 hours and _chbenchmark_ ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. <br />
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark}`
 
 #### Option 2 (available for resourcestresser only)
 Loading the data using the benchbase takes a lot of time, In order to speed up the process we have created the snapshot of the resourcestresser benchmark and stored it on s3. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
-* Create the following S3 access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)
-
+* Create the following S3 access policy: [How to create IAM access policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html)<br />
 ```json
 {
     "Version": "2012-10-17",
@@ -106,15 +98,12 @@ Loading the data using the benchbase takes a lot of time, In order to speed up t
 * Create an IAM user in your AWS account and attach the above created policy to grant S3ListBucket and S3GetObject permission to that user. [How to create IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use)
 * Create AWS ACCESS ID and AWS ACCESS KEY for the user created in the last step [How to create aws access key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use)
 
-* Install awscli on the EC2 instance using the following command
-
+* Install _awscli_ on the EC2 instance using the following command<br />
 `sudo apt-get install awscli -y`  
-* Configure awscli on the EC2 instance by provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step using the following command.
-
+* Configure _awscli_ on the EC2 instance by provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step using the following command.<br />
 `sudo aws configure` 
 
-Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands
-
+Now you are ready to copy the snapshot from S3 to the EC2 instance simply by running the following commands<br />
 ```
 sudo service postgresql stop
 sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
@@ -125,13 +114,11 @@ sudo service postgresql start
 <br />
 
 ### Step 8: Run the synthetic workload 
-Run the following command from the _benchbase-postgres_ folder: 
-
+Run the following command from the _benchbase-postgres_ folder: <br />
 `python runner.py --benchmark {benchmark}`<br /><br />
 
 ### Step 9: Detach the terminal
-Detach the terminal after starting the workload using this command: 
-
+Detach the terminal after starting the workload using this command: <br />
 `press Ctrl-a + Ctrl-d`<br /><br />
 
 ### Step 10: Workload warmup
