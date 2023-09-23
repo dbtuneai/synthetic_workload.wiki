@@ -97,12 +97,12 @@ Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time 
 
 * Create an IAM user in your AWS account and attach the policy to grant _S3ListBucket_ and _S3GetObject_ permission to that user (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use) AWS guide to learn how to create IAM users).
 * Create _AWS ACCESS ID_ and _AWS ACCESS KEY_ for the user created (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use) AWS guide to learn how to create AWS access keys).
-* Install _awscli_ on the EC2 instance using the following command<br />
+* Install _awscli_ on the EC2 instance using the command<br />
 `sudo apt-get install awscli -y`  
-* Configure _awscli_ on the EC2 instance by provide the AWS ACCESS ID and AWS ACCESS KEY created in previous step using the following command.<br />
+* Configure _awscli_ on the EC2 instance by provide the _AWS ACCESS ID_ and _AWS ACCESS KEY_ created in previous step using the command<br />
 `sudo aws configure` 
 
-Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the following commands<br />
+Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the commands<br />
 ```
 sudo service postgresql stop
 sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
@@ -117,11 +117,11 @@ Run the following command from the _benchbase-postgres_ folder: <br />
 `python runner.py --benchmark {benchmark}`<br /><br />
 
 ### Step 9: Detach the terminal
-Detach the terminal after starting the workload using this command: <br />
-`press Ctrl-a + Ctrl-d`<br /><br />
+Detach the terminal after starting the workload by pressing: <br />
+`Ctrl-a + Ctrl-d`<br /><br />
 
 ### Step 10: Workload warmup
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads wouldn't need this warmup period. <br /><br />
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads don't need this warmup period. <br /><br />
 
 ### Next step: 
 [Start a tuning session with DBtune](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
