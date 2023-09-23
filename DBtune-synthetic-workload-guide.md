@@ -1,4 +1,4 @@
-We walk you through how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). It describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with DBtune. The estimated time to set up a tuning session is 30 minutes. 
+We walk you through how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). This wiki describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with [DBtune](http://www.dbtune.com/). The estimated time to set up a tuning session is 30 minutes. 
 
 This wiki is separate from the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
 
@@ -6,19 +6,19 @@ This wiki is separate from the DBtune [user guide](https://app.dbtune.ai/static/
 ### Step 1: Create a cloud instance<br />
 Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.ai/static/media/DBtune_v1.5.3_userguide_PostgreSQL.6f40b77b73c29d47568b.pdf) for more information. <br />
 #### AWS EC2
-We recommend creating an _m5d.xlarge_ instance.<br />
+We suggest launching an _m5d.xlarge_ instance for this task.<br />
+
  
 #### Azure VM
-We recommend creating a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the Create and attach a new disk option with disk tier _P15_, which includes a Storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
+We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
 
 #### Other cloud providers
-Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.
+Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br />
 
 ### Step 2: Clone synthetic workload repo<br />
 Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
 
-
-`git clone https://github.com/dbtuneai/synthetic_workload.git`
+`git clone https://github.com/dbtuneai/synthetic_workload.git`<br />
 
 ### Step 3: Mounting the disk<br />
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
