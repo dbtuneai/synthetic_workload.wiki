@@ -118,7 +118,8 @@ sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/p
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
-```<br /><br />
+```
+<br /><br />
 
 ### Step 8: Run the synthetic workload 
 Run the following command from the _benchbase-postgres_ folder: 
