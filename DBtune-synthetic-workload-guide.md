@@ -15,7 +15,7 @@ We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft
 Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
 
 ### Step 2: Clone synthetic workload repo
-Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
+Clone this repo on your cloud instance — The repo supports instructions for both AWS EC2 and Azure VM.
 
 `git clone https://github.com/dbtuneai/synthetic_workload.git`<br /><br />
 
@@ -23,9 +23,11 @@ Clone DBtune's synthetic workload repo on your cloud instance. This repo support
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
-On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:`export VAR=nvme1n1`.<br />
+On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:
 
-#### Azure VM<br />
+`export VAR=nvme1n1`.<br />
+
+#### Azure VM
 Run the command: <br />
 `lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br /><br />
 and from the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
