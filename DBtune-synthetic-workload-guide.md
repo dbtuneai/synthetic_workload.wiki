@@ -29,8 +29,8 @@ On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so 
 
 #### Azure VM
 Run the command: <br />
-`lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br /><br />
-and from the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
+`lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br />
+From the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br /><br />
 ![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
 <br /><br />Then run the command: <br />
 `export VAR={name_of_disk}`<br /><br />
@@ -38,8 +38,8 @@ and from the output check the name of the unmounted disk, i.e., sdc in this scre
 ### Step 4: Run the setup script
 Run the setup script for Ubuntu or Debian from the synthetic_workload folder: 
 
-`cd synthetic_workload<br />
-source setup_{os}.sh`
+`cd synthetic_workload`<br />
+`source setup_{os}.sh`
 
 This script automates the following steps:<br />
 * Mount the specified disk to a directory.
@@ -78,8 +78,8 @@ The repo comes pre-configured with the config files for these benchmarks. If you
 #### Option 1
 Run the following command from the _benchbase-postgres_ folder, which was created when you ran the setup.sh script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load, _epinions_ ~28 hours and _chbenchmark_ ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. 
 
-`cd benchbase-postgres<br />
-python loader.py --benchmark {benchmark}`
+`cd benchbase-postgres`<br />
+`python loader.py --benchmark {benchmark}`
 
 #### Option 2 (available for resourcestresser only)
 Loading the data using the benchbase takes a lot of time, In order to speed up the process we have created the snapshot of the resourcestresser benchmark and stored it on s3. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
