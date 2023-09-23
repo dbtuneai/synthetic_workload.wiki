@@ -69,12 +69,12 @@ Guidelines for choosing the benchmark settings and for deciding the tuning targe
 The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2 times larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. <br /><br />
 
 ### Step 7: Load synthetic data
-#### Option 1
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load, _epinions_ ~28 hours and _chbenchmark_ ~80 minutes. On Azure VM these approximate loading times will depend on the attached disk. <br />
+#### Option 1 — Slower option
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes (_epinions_ ~28 hours and _chbenchmark_ ~80 minutes) to load. On Azure VM these approximate loading times will depend on the type of attached disk. <br />
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark}`
 
-#### Option 2 (available for resourcestresser only)
+#### Option 2 — Faster option but currently available only for resourcestresser
 Loading the data using benchbase is time consuming. To speed up the process we have created a snapshot of the resourcestresser benchmark and stored it on _S3_. It takes around 10 mins to download the database snapshot. In order to utilize the snapshot you need to make sure of the following things.
 * Create the following _S3_ access policy (please check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) AWS guide if you are not familiar how to create IAM access policies):<br />
 ```json
