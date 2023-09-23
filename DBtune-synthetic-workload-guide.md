@@ -14,7 +14,7 @@ We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft
 #### Other cloud providers
 Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
 
-### Step 2: Clone synthetic workload repo<br />
+### Step 2: Clone synthetic workload repo
 Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
 
 `git clone https://github.com/dbtuneai/synthetic_workload.git`<br /><br />
