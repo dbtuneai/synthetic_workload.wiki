@@ -44,13 +44,13 @@ This script automates the following steps:<br />
 * Install relevant packages for the benchmark.
 * Install PostgreSQL 14.
 * Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
-* Move the loader script, the runner script and the pre-configured config files into the BenchBase folder.
-* Copy the PostgreSQL data directory to the mounted directory and configures the PostgreSQL parameter data_directory accordingly.
-* Configure the PostgreSQL parameter _max_connections_.
+* Move the loader and runner scripts, and the pre-configured config files into the BenchBase folder.
+* Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
+* Set the PostgreSQL parameter _max_connections_.
 * Create a PostgreSQL user.<br /><br />
 
 ### Step 5: Terminal multiplexer
-Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. <br />
+Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Use the command<br />
 `screen`
 
 These are some helpful terminal multiplexer commands:<br />
