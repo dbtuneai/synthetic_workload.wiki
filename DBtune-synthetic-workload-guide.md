@@ -8,13 +8,12 @@ Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup 
 #### AWS EC2
 We suggest launching an _m5d.xlarge_ instance for this task.<br />
 
- 
 #### Azure VM
 We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
 
 #### Other cloud providers
-Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br />
-<br />
+Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
+
 
 ### Step 2: Clone synthetic workload repo<br />
 Clone DBtune's synthetic workload repo on your cloud instance. This repo supports instructions for both AWS EC2 and Azure VM.
