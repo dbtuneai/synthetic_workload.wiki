@@ -124,4 +124,4 @@ Detach the terminal after starting the workload by pressing: <br />
 Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads don't need this warmup period. <br /><br />
 
 ### Next step: 
-[Start a tuning session with DBtune](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
+Now that the cloud instance is ready and that the database instance is running with your chosen workload you can start a tuning session with DBtune following [this wiki].(https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune)
