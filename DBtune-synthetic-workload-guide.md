@@ -50,12 +50,12 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Create a PostgreSQL user.<br /><br />
 
 ### Step 5: Terminal multiplexer
-Use terminal multiplexer for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Use the command<br />
+Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command<br />
 `screen`<br />
-These are some helpful terminal multiplexer commands:<br />
-`screen -ls (to list all the screens)`<br />
-`screen -r {id} (to attach the screen)`<br />
-`ctrl-a + ctrl-d (to detach the screen)`<br /><br />
+These are some helpful terminal multiplexer commands.<br />
+List all the screens: `screen -ls`<br />
+Attach the screen: `screen -r {id}`<br />
+Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 
 ### Step 6: Edit the BenchBase config file
 Edit the BenchBase config file for the benchmark you want to use: <br />
