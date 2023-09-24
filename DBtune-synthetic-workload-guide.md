@@ -35,16 +35,16 @@ Then run the command: <br />
 `export VAR={name_of_disk}`<br /><br />
 
 ### Step 4: Run the setup script
-Run the setup script for Ubuntu or Debian from the synthetic_workload folder: <br />
+Run the setup script for Ubuntu or Debian from the _synthetic_workload_ folder: <br />
 `cd synthetic_workload`<br />
 `source setup_{os}.sh`
 
-This script automates the following steps:<br />
+This script runs for about 6 minutes and automates the following steps:<br />
 * Mount the specified disk to a directory.
 * Install relevant packages for the benchmark.
 * Install PostgreSQL 14.
 * Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
-* Move the loader and runner scripts, and the pre-configured config files into the BenchBase folder.
+* Move the loader and runner scripts, and the pre-configured config files into the BenchBase folder called _benchbase-postgres_.
 * Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
 * Set the PostgreSQL parameter _max_connections_.
 * Create a PostgreSQL user.<br /><br />
