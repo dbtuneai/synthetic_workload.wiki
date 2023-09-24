@@ -104,7 +104,8 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo service postgresql start`<br /><br />
 
 ### Step 8: Run the synthetic workload 
-Run the following command from the _benchbase-postgres_ folder: <br />
+Run the _runner.py_ command from the _benchbase-postgres_ folder: <br />
+`cd benchbase-postgres`<br />
 `python runner.py --benchmark {benchmark}`<br /><br />
 
 ### Step 9: Detach the terminal
