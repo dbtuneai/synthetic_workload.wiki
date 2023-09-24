@@ -52,7 +52,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command<br />
 `screen`<br />
-These are some helpful terminal multiplexer commands.<br />
+These are helpful terminal multiplexer commands.<br />
 List all the screens: `screen -ls`<br />
 Attach the screen: `screen -r {id}`<br />
 Detach the screen: `ctrl-a + ctrl-d`<br /><br />
@@ -61,12 +61,12 @@ Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 Edit the BenchBase config file for the benchmark you want to use: <br />
 `nano benchbase-postgres/config/postgres/sample_{benchmark}_config.xml`
 
-Guidelines for choosing the benchmark settings and for deciding the tuning target, as well as a description on all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using one of the following benchmarks in order of preference:
+Guidelines for choosing the benchmark settings as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using the _resourcestresser_ benchmark. Alternatively, we recommend using one of the following benchmarks in order of preference:
 * _resourcestresser_, 
 * _epinions_, 
 * _chbenchmark_.  
 
-The repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended above, i.e., _m5d.xlarge_ for AWS EC2 or _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2 times larger) than the available RAM memory. Unchanged, these config files will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. <br /><br />
+This repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2 times larger) than the available RAM memory — This is important to produce a more realistic database. By using the config files provided with this repo, you will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. <br /><br />
 
 ### Step 7: Load synthetic data from BenchBase
 #### Option 1 — Slower option
