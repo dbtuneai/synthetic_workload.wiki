@@ -96,7 +96,7 @@ Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time 
 * Configure _awscli_ on the EC2 instance by provide the _AWS ACCESS ID_ and _AWS ACCESS KEY_ created in previous step using the command<br />
 `sudo aws configure` 
 
-Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the commands
+Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the commands<br />
 `sudo service postgresql stop`<br />
 `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
 `sudo chmod -R 750 /mnt/data/postgresql`<br />
