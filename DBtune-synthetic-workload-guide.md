@@ -90,13 +90,13 @@ Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time 
 ```
 
 * Create an IAM user in your AWS account and attach the policy to grant _S3ListBucket_ and _S3GetObject_ permission to that user (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use) AWS guide to learn how to create IAM users).
-* Create an _AWS Access key_ for the user created (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use) AWS guide to learn how to create AWS access keys).
+* Create an _AWS Access key_ for the user created and save it for subsequent retrieval (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use) AWS guide to learn how to create AWS access keys).
 * Install _awscli_ on the EC2 instance using the command<br />
 `sudo apt-get install awscli -y`  
 * Configure _awscli_ on the EC2 instance by providing the _AWS Access key ID_ and _AWS Access key_ created in previous step using the command<br />
 `sudo aws configure` 
 
-Now you are ready to copy the snapshot from _S3_ to the EC2 instance simply by running the commands<br />
+Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This copy will take about 10 minutes. Run the commands<br />
 `sudo service postgresql stop`<br />
 `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
 `sudo chmod -R 750 /mnt/data/postgresql`<br />
