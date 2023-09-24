@@ -57,16 +57,10 @@ List all the screens: `screen -ls`<br />
 Attach the screen: `screen -r {id}`<br />
 Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 
-### Step 6: Edit the BenchBase config file
-Edit the BenchBase config file for the benchmark you want to use: <br />
-`nano benchbase-postgres/config/postgres/sample_{benchmark}_config.xml`
+### Step 6: Choice of benchmark
+We will be using the _resourcestresser_ benchmark. Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using the _resourcestresser_ benchmark. 
 
-Guidelines for choosing the benchmark settings as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using the _resourcestresser_ benchmark. Alternatively, we recommend using one of the following benchmarks in order of preference:
-* _resourcestresser_, 
-* _epinions_, 
-* _chbenchmark_.  
-
-This repo comes pre-configured with the config files for these benchmarks. If you are using a different cloud instance than the one recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM, you must configure the parameter _scalefactor_ accordingly so that the database is significantly larger (e.g., at least 2 times larger) than the available RAM memory — This is important to produce a more realistic database. By using the config files provided with this repo, you will generate a 40 or 80 GB database (80 GB for _epinions_), which will work well with _m5d.xlarge_. The total database size scales linearly with _scalefactor_. <br /><br />
+_resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
 
 ### Step 7: Load synthetic data from BenchBase
 #### Option 1 — Slower option
