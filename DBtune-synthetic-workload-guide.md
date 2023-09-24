@@ -101,7 +101,12 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
 * `sudo chmod -R 750 /mnt/data/postgresql`<br />
 * `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
-* `sudo service postgresql start`<br /><br />
+* `sudo service postgresql start`<br />
+
+You can check that PostgreSQL is running using the commands: <br />
+`sudo service postgresql status`<br />
+or<br />
+`sudo systemctl status 'postgresql*'`<br /><br />
 
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload: <br />
