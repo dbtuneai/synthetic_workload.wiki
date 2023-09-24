@@ -58,7 +58,7 @@ Attach the screen: `screen -r {id}`<br />
 Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 
 ### Step 6: Choice of benchmark
-We will be using the _resourcestresser_ benchmark. Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. We recommend using the _resourcestresser_ benchmark. 
+We will be using the _resourcestresser_ benchmark. Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. 
 
 _resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
 
