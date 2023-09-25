@@ -53,8 +53,8 @@ You can check that PostgreSQL is running using the commands `sudo service postgr
 Otherwise, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
 
 ### Step 5: Terminal multiplexer
-Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command<br />
-`screen`<br />
+Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command `screen`.
+
 These are helpful terminal multiplexer commands.<br />
 List all the screens: `screen -ls`<br />
 Attach the screen: `screen -r {id}`<br />
