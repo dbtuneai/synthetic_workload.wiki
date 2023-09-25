@@ -35,9 +35,9 @@ Then run the command: <br />
 `export VAR={name_of_disk}`<br /><br />
 
 ### Step 4: Run the setup script
-Run the setup script for Ubuntu or Debian from the _synthetic_workload_ folder: <br />
+Run the setup script from the _synthetic_workload_ folder for your OS of choice by replacing the string _os_name_ in the command below. The systems currently supported by this repo are are `ubuntu` and `debian`: <br />
 `cd synthetic_workload`<br />
-`source setup_{os}.sh`
+`source setup_{os_name}.sh`
 
 This script runs for about 6 minutes and automates the following steps:<br />
 * Mount the specified disk to a directory.
