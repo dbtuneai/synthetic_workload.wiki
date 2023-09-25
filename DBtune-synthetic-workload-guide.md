@@ -47,7 +47,11 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Move the loader and runner scripts, and the pre-configured config files into the BenchBase folder called _benchbase-postgres_.
 * Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
 * Set the PostgreSQL parameter _max_connections_.
-* Create a PostgreSQL user.<br /><br />
+* Create a PostgreSQL user.
+
+You can check that PostgreSQL is running using the commands: <br />
+`sudo service postgresql status` or `sudo systemctl status 'postgresql*` and checking for the string _Active: active (running)_, which means that PostgreSQL is running. 
+Otherwise, you can analyze the PostgreSQL log, usually located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
 
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command<br />
@@ -101,11 +105,7 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
 * `sudo chmod -R 750 /mnt/data/postgresql`<br />
 * `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
-* `sudo service postgresql start`<br />
-
-You can check that PostgreSQL is running using the commands: <br />
-`sudo service postgresql status` or `sudo systemctl status 'postgresql*` and checking for the string _Active: active (running)_, which means that PostgreSQL is running. 
-Otherwise, you can analyze the PostgreSQL log, usually located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
+* `sudo service postgresql start`<br /><br />
 
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload: <br />
