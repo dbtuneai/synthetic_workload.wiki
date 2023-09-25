@@ -49,7 +49,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Set the PostgreSQL parameter _max_connections_.
 * Create a PostgreSQL user.
 
-You can check that PostgreSQL is running using the commands `sudo service postgresql status` or `sudo systemctl status 'postgresql*` and checking for the string _Active: active (running)_, which means that PostgreSQL is running. 
+You can check the PostgreSQL status using the commands `sudo service postgresql status` or `sudo systemctl status 'postgresql*`. 
 Otherwise, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
 
 ### Step 5: Terminal multiplexer
