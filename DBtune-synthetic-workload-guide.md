@@ -50,7 +50,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Create a PostgreSQL user.
 
 You can check that PostgreSQL is running using the commands `sudo service postgresql status` or `sudo systemctl status 'postgresql*` and checking for the string _Active: active (running)_, which means that PostgreSQL is running. 
-Otherwise, you can analyze the PostgreSQL log, usually located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
+Otherwise, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
 
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command<br />
