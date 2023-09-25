@@ -64,7 +64,7 @@ _resourcestresser_ in this repo comes pre-configured to run on the cloud instanc
 
 ### Step 7: Load synthetic data from BenchBase
 #### Option 1 — Slower option
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes (_epinions_ ~28 hours and _chbenchmark_ ~80 minutes) to load. On Azure VM these approximate loading times will depend on the type of attached disk. <br />
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes (_epinions_ ~28 hours and _chbenchmark_ ~80 minutes) to load. On Azure VM these approximate loading times will depend on the type of attached disk. Replace _benchmark_name_ with one of the following `resourcestresser`, `epinions` or `chbenchmark`, which are currently supported by this repo:<br />
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark}`
 
