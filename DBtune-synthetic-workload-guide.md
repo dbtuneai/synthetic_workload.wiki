@@ -120,7 +120,13 @@ Detach the terminal after starting the workload by pressing: <br />
 `Ctrl-a + Ctrl-d`<br /><br />
 
 ### Step 10: Workload warmup
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. Let it run for 90 minutes if you are running _resourcestresser_. This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads don't need this warmup period. <br /><br />
+This warmup period is only needed for the synthetic nature of the [BenchBase](https://github.com/cmu-db/benchbase) workload — Real-world workloads don't need this warmup period.
+
+#### Option 1 above
+Let it run for 90 minutes if you are running _resourcestresser_. 
+
+#### Option 2 above
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes.  <br /><br />
 
 ### Last step: 
 Now that the cloud instance is ready and that the PostgreSQL database instance is running with your chosen [BenchBase](https://github.com/cmu-db/benchbase) workload, you can start a tuning session with [DBtune](http://www.dbtune.com/) following [this wiki](https://github.com/dbtuneai/synthetic_workload/wiki/Start-a-tuning-session-with-DBtune).
