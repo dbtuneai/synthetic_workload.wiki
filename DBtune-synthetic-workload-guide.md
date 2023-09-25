@@ -42,7 +42,7 @@ Run the setup script from the _synthetic_workload_ folder for your OS of choice 
 This script runs for about 6 minutes and automates the following steps:<br />
 * Mount the specified disk to a directory.
 * Install relevant packages for the benchmark.
-* Install PostgreSQL 14.
+* Install PostgreSQL 14 (binaries in `/usr/bin` and libraries in `/var/lib/postgresql/14/main`).
 * Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
 * Move the loader and runner scripts, and the pre-configured config files into the BenchBase folder called _benchbase-postgres_.
 * Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
