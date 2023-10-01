@@ -116,7 +116,7 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload — 
-You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.png) log. <br />
+You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
 `cd benchbase-postgres`<br />
 `python runner.py --benchmark resourcestresser`<br /><br />
 
