@@ -69,7 +69,7 @@ _resourcestresser_ in this repo comes pre-configured to run on the cloud instanc
 #### Option 1 — Slower option
 This option is available for both AWS and Azure. 
 
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load. You can check that the loading is being performed correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_loader.py_--benchmark_resourcestresser.png) log. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load — You can check that the loading is being performed correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_loader.py_--benchmark_resourcestresser.png) log. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark resourcestresser`
 
@@ -111,7 +111,8 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo service postgresql start`<br /><br />
 
 ### Step 8: Run the synthetic workload 
-Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload: <br />
+Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload — 
+You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.png) log. <br />
 `cd benchbase-postgres`<br />
 `python runner.py --benchmark resourcestresser`<br /><br />
 
