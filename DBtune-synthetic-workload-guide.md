@@ -69,9 +69,11 @@ _resourcestresser_ in this repo comes pre-configured to run on the cloud instanc
 #### Option 1 — Slower option
 This option is available for both AWS and Azure. 
 
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes (_epinions_ ~28 hours and _chbenchmark_ ~80 minutes) to load. On Azure VM these approximate loading times will depend on the type of attached disk. Replace _benchmark_name_ with one of the following `resourcestresser`, `epinions` or `chbenchmark`, which are currently supported by this repo:<br />
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes (_epinions_ ~28 hours and _chbenchmark_ ~80 minutes) to load. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
 `cd benchbase-postgres`<br />
-`python loader.py --benchmark {benchmark_name}`
+`python loader.py --benchmark resourcestresser`
+
+Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark.<br />
 
 #### Option 2 — Faster option, but currently available only for AWS and _resourcestresser_
 Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time consuming. To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes around 10 mins to download the database snapshot. In order to use the snapshot, follow the steps.
