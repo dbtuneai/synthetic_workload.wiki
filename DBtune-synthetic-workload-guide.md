@@ -22,7 +22,7 @@ SSH in your cloud instance and clone this repo — The repo supports instruction
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
-On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, so run:<br />
+On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
 `export VAR=nvme1n1`<br />
 
 #### Azure VM
