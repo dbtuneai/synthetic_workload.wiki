@@ -49,8 +49,8 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Set the PostgreSQL parameter _max_connections_.
 * Create a PostgreSQL user.
 
-You can check the PostgreSQL status using the commands `sudo service postgresql status` or `sudo systemctl status 'postgresql*`. 
-Otherwise, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log`.<br /><br />
+You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this]() example file. Alternatively you can use `sudo systemctl status 'postgresql*`. 
+Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log` and see an example log [here]().<br /><br />
 
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. Run the command `screen`.
@@ -73,9 +73,7 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 `cd benchbase-postgres`<br />
 `python loader.py --benchmark {benchmark_name}`
 
-#### Option 2 — Faster option, but currently available only for _resourcestresser_
-This option is currently only available for AWS. 
-
+#### Option 2 — Faster option, but currently available only for AWS and _resourcestresser_
 Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time consuming. To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes around 10 mins to download the database snapshot. In order to use the snapshot, follow the steps.
 * Create an _S3_ access policy (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) AWS guide if you want to learn how to create IAM access policies):<br />
 ```json
