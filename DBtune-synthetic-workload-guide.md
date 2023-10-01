@@ -66,6 +66,8 @@ We will be using the _resourcestresser_ benchmark. Guidelines for choosing the b
 _resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
 
 ### Step 7: Load synthetic data from BenchBase
+Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_) and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). This is what we call _Option 1_ below. While this process takes in total ~2 hours for _resourcestresser_ it is even longer for other benchmarks. To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. We call this _Option 2_ below and this option is slightly more laborious it is the option that we recommend.
+
 #### Option 1 — Slower option
 This option is available for both AWS and Azure. 
 
@@ -76,7 +78,7 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively <br />
 
 #### Option 2 — Faster option, but currently available only for AWS and _resourcestresser_
-Loading the data using [BenchBase](https://github.com/cmu-db/benchbase) is time consuming. To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes around 10 mins to download the database snapshot. In order to use the snapshot, follow the steps.
+Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_ and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. In order to use the snapshot, follow the steps.
 * Create an _S3_ access policy (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html) AWS guide if you want to learn how to create IAM access policies):<br />
 ```json
 {
