@@ -100,7 +100,7 @@ Getting the database workload using [BenchBase](https://github.com/cmu-db/benchb
 }
 ```
 
-* Create an IAM user in your AWS account and attach the policy to grant _S3ListBucket_ and _S3GetObject_ permission to that user (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use) AWS guide to learn how to create IAM users).
+* Create an IAM user in your AWS account and attach the policy to grant _S3ListBucket_ and _S3GetObject_ permission to that user (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use) AWS guide to learn how to create IAM users). If you already have an IAM user you can also use an existing one.
 * Create an _AWS Access key_ for the user created and save it for subsequent retrieval (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use) AWS guide to learn how to create AWS access keys). Choose the _Command Line Interface (CLI)_ option when creating the _AWS Access key_. 
 * Install _awscli_ on the EC2 instance using the command<br />
 `sudo apt-get install awscli -y`  
