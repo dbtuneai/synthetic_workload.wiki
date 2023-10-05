@@ -114,6 +114,14 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
 * `sudo service postgresql start`<br /><br />
 
+#### Option 3 — Faster option, AWS EC2 instance provided by DBtune.
+You can use the following commands straight away on the instance that has been provided.<br />
+* `sudo service postgresql stop`<br />
+* `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
+* `sudo chmod -R 750 /mnt/data/postgresql`<br />
+* `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
+* `sudo service postgresql start`<br /><br /> 
+
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload — 
 You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
