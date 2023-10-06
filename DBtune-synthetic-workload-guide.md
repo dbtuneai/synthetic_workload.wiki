@@ -114,8 +114,8 @@ Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This co
 * `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
 * `sudo service postgresql start`<br /><br />
 
-#### Option 3 — Faster option, AWS EC2 instance provided by DBtune.
-You can use the following commands straight away on the instance that has been provided.<br />
+#### Option 3 — Faster option, AWS EC2 instance provided by DBtune
+Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_ and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. If you are using an EC2 instance provided by DBtune, you can use the snapshot by following the steps. These copy the snapshot from S3 to the EC2 instance — This copy will take about 10 minutes. Run the commands<br />
 * `sudo service postgresql stop`<br />
 * `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
 * `sudo chmod -R 750 /mnt/data/postgresql`<br />
