@@ -3,4 +3,4 @@ With DBtune you can tune configuration parameters either to optimize overall thr
 * Choose throughput if your machine/workload is hitting a bottleneck and, in other words, an increased workload wouldn’t lead to increased overall throughput. This option can help you to increase the overall throughput of your workload.
 * Choose average query runtime if your workload is composed of complex queries and you wish to reduce the average runtime of one query. The query runtime can improve even if the machine/workload is not bottlenecked as intensely.
 
-For more information on which optimization objective to choose please refer to the "How to get started" section in the [user guide](https://app.dbtune.com/static/media/DBtune_v1.5.4_userguide_PostgreSQL.2081169b97ac7f43a11b.pdf). 
+For more information on which optimization objective to choose please refer to the "How to get started" section in the [user guide](https://app.dbtune.com/DBtune_userguide_PostgreSQL.pdf). 
