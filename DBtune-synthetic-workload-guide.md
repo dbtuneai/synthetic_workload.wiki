@@ -77,7 +77,7 @@ Run the following command from the _benchbase-postgres_ folder, which was create
 `cd benchbase-postgres`<br />
 `python3 loader.py --benchmark resourcestresser`
 
-Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively <br />
+Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively. <br />
 
 #### Option 2 — Faster option, but currently available only for AWS and _resourcestresser_
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_ and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. In order to use the snapshot, follow the steps.
