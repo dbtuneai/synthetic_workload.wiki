@@ -26,16 +26,22 @@ Add the name of the disk you want the database on as an environment variable, so
 
 #### AWS EC2
 On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
-`export VAR=nvme1n1`<br />
+```javascript
+export VAR=nvme1n1
+```
 
 #### Azure VM
 Run the command: <br />
-`lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"`<br />
+```javascript
+lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"
+```
 From the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br />
 ![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
 <br />
 Then run the command: <br />
-`export VAR={name_of_disk}`<br /><br />
+```javascript
+export VAR={name_of_disk}
+```
 
 ### Step 4: Run the setup script
 Run the setup script from the _synthetic_workload_ folder for your OS of choice by replacing the string _os_name_ in the command below — The systems currently supported by this repo are `ubuntu` and `debian`: <br />
@@ -77,8 +83,10 @@ To speed up the process we have created a snapshot of the _resourcestresser_ ben
 This option is available for both AWS and Azure. 
 
 Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load — You can check that the loading is being performed correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_loader.py_--benchmark_resourcestresser.png) log. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
-`cd benchbase-postgres`<br />
-`python3 loader.py --benchmark resourcestresser`
+```javascript
+cd benchbase-postgres
+python3 loader.py --benchmark resourcestresser
+```
 
 Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively. <br />
 
@@ -106,30 +114,39 @@ Getting the database workload using [BenchBase](https://github.com/cmu-db/benchb
 * Create an IAM user in your AWS account and attach the policy to grant _S3ListBucket_ and _S3GetObject_ permission to that user (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#:~:text=users%20(AWS%20API)-,Creating%20IAM%20users%20(console),-You%20can%20use) AWS guide to learn how to create IAM users). If you already have an IAM user you can also use an existing one.
 * Create an _AWS Access key_ for the user created and save it for subsequent retrieval (check [this](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html#Using_CreateAccessKey:~:text=%7Baws%3Ausername%7D%22%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%0A%7D-,Managing%20access%20keys%20(console),-You%20can%20use) AWS guide to learn how to create AWS access keys). Choose the _Command Line Interface (CLI)_ option when creating the _AWS Access key_. 
 * Install _awscli_ on the EC2 instance using the command<br />
-`sudo apt-get install awscli -y`  
+```javascript
+sudo apt-get install awscli -y
+```
 * Configure _awscli_ on the EC2 instance by providing the _AWS Access key ID_ and _AWS Access key_ created in previous step using the command<br />
-`sudo aws configure` 
+```javascript
+sudo aws configure
+```
 
 Now you are ready to copy the snapshot from _S3_ to the EC2 instance — This copy will take about 10 minutes. Run the commands<br />
-* `sudo service postgresql stop`<br />
-* `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
-* `sudo chmod -R 750 /mnt/data/postgresql`<br />
-* `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
-* `sudo service postgresql start`<br /><br />
-
+```javascript
+sudo service postgresql stop
+sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
+sudo chmod -R 750 /mnt/data/postgresql
+sudo chown -R postgres:postgres /mnt/data/postgresql
+sudo service postgresql start
+```
 #### Option 3 — Faster option, AWS EC2 instance provided by DBtune
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_ and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. If you are using an EC2 instance provided by DBtune, you can use the snapshot by following the steps. These copy the snapshot from S3 to the EC2 instance — This copy will take about 10 minutes. Run the commands<br />
-* `sudo service postgresql stop`<br />
-* `sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive`<br />
-* `sudo chmod -R 750 /mnt/data/postgresql`<br />
-* `sudo chown -R postgres:postgres /mnt/data/postgresql`<br />
-* `sudo service postgresql start`<br /><br /> 
+```javascript
+sudo service postgresql stop
+sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/postgresql/ /mnt/data/postgresql/ --recursive
+sudo chmod -R 750 /mnt/data/postgresql
+sudo chown -R postgres:postgres /mnt/data/postgresql
+sudo service postgresql start
+```
 
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload — 
 You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
-`cd benchbase-postgres`<br />
-`python3 runner.py --benchmark resourcestresser`<br /><br />
+```javascript
+cd benchbase-postgres
+python3 runner.py --benchmark resourcestresser
+```
 
 ### Step 9: Detach the terminal
 Detach the terminal after starting the workload by pressing: <br />
