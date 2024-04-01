@@ -164,7 +164,7 @@ Let the benchmark run for at least 5 minutes before starting the tuning session 
 ### Last step: 
 Now that your cloud instance is prepared and the PostgreSQL database instance is up and running with your chosen [BenchBase](https://github.com/cmu-db/benchbase) workload, you're ready to begin a tuning session with DBtune.
 
-To start, please consult the DBtune [user guide](https://app.dbtune.com/DBtune_userguide_PostgreSQL.pdf). for comprehensive instructions on initiating a tuning session. You can directly navigate to the "How to get started" section for detailed guidance.
+To start, please consult the DBtune [user guide](https://app.dbtune.com/DBtune_userguide_PostgreSQL.pdf) for comprehensive instructions on initiating a tuning session. You can directly navigate to the "How to get started" section for detailed guidance.
 
 In step 4 of the "How to get started" section, you'll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
 ```javascript
