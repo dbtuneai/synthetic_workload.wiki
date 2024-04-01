@@ -16,6 +16,8 @@ Cloud providers all differ to some extent but any instance which roughly corresp
 
 ### Step 2: Clone synthetic workload repo
 SSH in your cloud instance and clone this repo — The repo supports instructions for both AWS EC2 and Azure VM.<br />
+
+{{copy}}
 `git clone https://github.com/dbtuneai/synthetic_workload.git`<br /><br />
 
 ### Step 3: Mounting the disk
