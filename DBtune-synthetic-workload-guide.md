@@ -1,10 +1,10 @@
 We walk you through how to tune the configuration of PostgreSQL in one of the synthetic benchmarks of [BenchBase](https://github.com/cmu-db/benchbase) using [DBtune](http://www.dbtune.com/). This wiki describes what are the relevant available benchmarks that can be used for this task, how to set up a cloud instance and how to perform a full tuning session with [DBtune](http://www.dbtune.com/). The estimated time to set up a tuning session is 30 minutes. 
 
-This wiki is separate from the DBtune [user guide](https://app.dbtune.com/DBtune_userguide_PostgreSQL.pdf). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
+This wiki is separate from the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/). This wiki focuses on how to run an evaluation of DBtune using available synthetic benchmarks. If you have never used DBtune and you want to evaluate it on a synthetic benchmark, we recommend starting with this wiki. 
 
 ## Setting up a self-managed instance with BenchBase<br />
 ### Step 1: Create a cloud instance
-Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://app.dbtune.com/DBtune_userguide_PostgreSQL.pdf) for more information. <br />
+Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/) for more information. <br />
 #### AWS EC2
 We suggest launching an _m5d.xlarge_ instance for this task.<br />
 
