@@ -164,7 +164,10 @@ This warmup period is only needed for the synthetic nature of the [BenchBase](ht
 Let it run for 90 minutes if you are running _resourcestresser_. 
 
 #### Option 2 above
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes.  <br /><br />
+Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. 
+
+#### Option 3 above
+No further action needed.   <br /><br />
 
 ### Last step: 
 Now that your cloud instance is prepared and the PostgreSQL database instance is up and running with your chosen [BenchBase](https://github.com/cmu-db/benchbase) workload, you're ready to begin a tuning session with DBtune.
