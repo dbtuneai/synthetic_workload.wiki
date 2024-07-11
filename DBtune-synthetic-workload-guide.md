@@ -53,7 +53,7 @@ source setup_ubuntu_20.sh
 This script runs for about 6 minutes and automates the following steps:<br />
 * Mount the specified disk to a directory.
 * Install relevant packages for the benchmark.
-* Install PostgreSQL 14 (binaries in `/usr/bin` and libraries in `/var/lib/postgresql/14/main`).
+* Install PostgreSQL 16 (binaries in `/usr/bin` and libraries in `/var/lib/postgresql/16/main`).
 * Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
 * Move the loader and runner BenchBase scripts, and the pre-configured config files into the BenchBase folder called _benchbase-postgres_.
 * Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
@@ -61,7 +61,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Create a PostgreSQL user.
 
 You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/sudo_service_postgresql_status.txt) example file. Alternatively you can use `sudo systemctl status 'postgresql*`. 
-Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-14-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-14-main.log).<br /><br />
+Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-16-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-16-main.log).<br /><br />
 
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload by running the command below — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
