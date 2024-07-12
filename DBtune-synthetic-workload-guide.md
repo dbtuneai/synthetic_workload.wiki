@@ -4,7 +4,7 @@ This wiki is separate from the DBtune [user guide](https://docs.dbtune.com/How%2
 
 ## Setting up a self-managed instance with BenchBase<br />
 ### Step 1: Create a cloud instance
-Use Ubuntu 20.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/) for more information. <br />
+Use Ubuntu 24.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/) for more information. <br />
 #### AWS EC2
 We suggest launching an _m5d.xlarge_ instance for this task.<br />
 
@@ -44,10 +44,10 @@ export VAR={name_of_disk}
 ```
 
 ### Step 4: Run the setup script
-Run the setup script from the _synthetic_workload_ folder for your OS of choice by replacing the string _setup_ubuntu_20_ in the command below — The systems currently supported by this repo are `ubuntu` and `debian`: <br />
+Run the setup script from the _synthetic_workload_ folder for your OS of choice by replacing the string _setup_ubuntu_24_ in the command below — The systems currently supported by this repo are `ubuntu` and `debian`: <br />
 ```bash
 cd synthetic_workload
-source setup_ubuntu_20.sh 
+source setup_ubuntu_24.sh 
 ```
 
 This script runs for about 6 minutes and automates the following steps:<br />
