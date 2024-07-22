@@ -6,7 +6,7 @@ This wiki is separate from the DBtune [user guide](https://docs.dbtune.com/How%2
 ### Step 1: Create a cloud instance
 Use Ubuntu 24.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/) for more information. <br />
 #### AWS EC2
-We suggest launching an _m5d.xlarge_ instance for this task.<br />
+We suggest launching an _m5dn.2xlarge_ instance for this task.<br />
 
 #### Azure VM
 We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
@@ -25,7 +25,7 @@ git clone https://github.com/dbtuneai/synthetic_workload.git
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
 #### AWS EC2
-On a type-d instance, such as _m5d.xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
+On a type-d instance, such as _m5dn.2xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
 ```javascript
 export VAR=nvme1n1
 ```
@@ -77,7 +77,7 @@ Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 ### Step 6: Choice of benchmark
 We will be using the _resourcestresser_ benchmark. Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. 
 
-_resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5d.xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
+_resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5dn.2xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
 
 ### Step 7: Load synthetic data from BenchBase
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_) and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). This is what we call _Option 1_ below. While this process takes in total ~2 hours for _resourcestresser_ it is even longer for other benchmarks. 
@@ -87,7 +87,7 @@ To speed up the process we have created a snapshot of the _resourcestresser_ ben
 #### Option 1 — Slower option
 This option is available for both AWS and Azure. 
 
-Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5d.xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load — You can check that the loading is being performed correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_loader.py_--benchmark_resourcestresser.png) log. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
+Run the following command from the _benchbase-postgres_ folder, which was created when you ran the _setup.sh_ script. On EC2 _m5dn.2xlarge_ with our pre-configured settings _resourcestresser_ takes ~30 minutes to load — You can check that the loading is being performed correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_loader.py_--benchmark_resourcestresser.png) log. On Azure VM these approximate loading times will depend on the type of attached disk.<br />
 ```javascript
 cd benchbase-postgres
 python3 loader.py --benchmark resourcestresser
