@@ -172,10 +172,11 @@ No further action needed.   <br /><br />
 ### Last step: 
 Now that your cloud instance is prepared and the PostgreSQL database instance is up and running with your chosen [BenchBase](https://github.com/cmu-db/benchbase) workload, you're ready to begin a tuning session with DBtune.
 
-To start, please consult the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started) for comprehensive instructions on initiating a tuning session. You can directly navigate to the "How to get started" section for detailed guidance.
+To start, please consult the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started) for comprehensive instructions on initiating a tuning session.
 
-In step 4 of the "How to get started" section, you'll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
+In Step 3, Point 4, you’ll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
 ```javascript
-host=localhost port=5432 dbname=benchbase user=admin password=password
+postgresql:
+  connection_url: postgresql://admin:password@localhost:5432/benchbase
 ```
-Note that the entry for "dname" should reflect "benchbase", consistent with the configuration set up earlier.
+The “connection_url” should correctly reference the benchbase database as specified in the earlier setup.
