@@ -174,7 +174,7 @@ Now that your cloud instance is prepared and the PostgreSQL database instance is
 
 To start, please consult the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started) for comprehensive instructions on initiating a tuning session.
 
-In Step 3, Point 4, you’ll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
+In step 3, point 4, you’ll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
 ```javascript
 postgresql:
   connection_url: postgresql://admin:password@localhost:5432/benchbase
