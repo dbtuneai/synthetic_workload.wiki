@@ -176,7 +176,6 @@ To start, please consult the DBtune [user guide](https://docs.dbtune.com/How%20t
 
 In step 3, point 4, you’ll need to modify the YAML configuration file. Ensure to enter the connection string as follows:
 ```javascript
-postgresql:
   connection_url: postgresql://admin:password@localhost:5432/benchbase
 ```
 The “connection_url” should correctly reference the benchbase database as specified in the earlier setup.
