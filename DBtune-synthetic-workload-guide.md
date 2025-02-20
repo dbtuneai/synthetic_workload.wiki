@@ -82,7 +82,7 @@ _resourcestresser_ in this repo comes pre-configured to run on the cloud instanc
 ### Step 7: Load synthetic data from BenchBase
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_) and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). This is what we call _Option 1_ below. While this process takes in total ~2 hours for _resourcestresser_ it is even longer for other benchmarks. 
 
-To speed up the process, we have created a snapshot of the resourcestresser benchmark and stored it on S3. It takes ~10 minutes to download this snapshot, compared to ~2 hours for Option 1. If you are using an EC2 instance provided by DBtune, you can use this snapshot directly by following _Option 2_ below.
+To speed up the process, we have created a snapshot of the resourcestresser benchmark and stored it on S3. It takes ~10 minutes to download this snapshot, compared to ~2 hours for _Option 1_. If you are using an EC2 instance provided by DBtune, you can use this snapshot directly by following _Option 2_ below.
 
 #### Option 1 — Slower option
 This option is available for both AWS and Azure. 
@@ -124,9 +124,6 @@ This warmup period is only needed for the synthetic nature of the [BenchBase](ht
 Let it run for 90 minutes if you are running _resourcestresser_. 
 
 #### Option 2 above
-Let the benchmark run for at least 5 minutes before starting the tuning session so that the workload stabilizes. 
-
-#### Option 3 above
 No further action needed.   <br /><br />
 
 ### Last step: 
