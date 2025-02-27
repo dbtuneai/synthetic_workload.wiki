@@ -108,7 +108,7 @@ sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
 ```
 For Azure VM instances:
-We've created a snapshot of the epinions benchmark (~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
+We've created a snapshot of the epinions benchmark (~100 minutes to load, ~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
 
 ```javascript
 sudo service postgresql stop
