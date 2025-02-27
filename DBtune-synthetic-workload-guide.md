@@ -125,12 +125,21 @@ sudo service postgresql start
 ```
 
 ### Step 8: Run the synthetic workload 
-Run the _runner.py_ command from the _benchbase-postgres_ folder to run the _resourcestresser_ workload — 
-You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
+Run the _runner.py_ command from the _benchbase-postgres_ folder to run the appropriate benchmark for your cloud provider:
+
+For AWS EC2 instances (resourcestresser benchmark):
 ```javascript
 cd benchbase-postgres
 python3 runner.py --benchmark resourcestresser
 ```
+You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
+
+For Azure VM instances (epinions benchmark):
+```javascript
+cd benchbase-postgres
+python3 runner.py --benchmark epinions
+```
+You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_epinions.txt) log. <br />
 
 ### Step 9: Detach the terminal
 Detach the terminal after starting the workload by pressing: <br />
