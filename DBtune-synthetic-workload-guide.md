@@ -75,10 +75,15 @@ Attach the screen: `screen -r {id}`<br />
 Detach the screen: `ctrl-a + ctrl-d`<br /><br />
 
 ### Step 6: Choice of benchmark
-We will be using the _resourcestresser_ benchmark. Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki. 
+For this experiment, we are using different benchmarks based on the cloud environment:
 
-_resourcestresser_ in this repo comes pre-configured to run on the cloud instance recommended, i.e., _m5dn.2xlarge_ for AWS EC2 and _Standard_D4s_v3_ for Azure VM. For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
+- On AWS EC2 instances, we are using the *resourcestresser* benchmark, which is pre-configured to run on the *m5dn.2xlarge* instance type.
 
+- On Azure VM instances, we are using the *epinions* benchmark, which is pre-configured to run on the *StandardD4ads_v6* instance type.
+
+Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.
+
+For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
 ### Step 7: Load synthetic data from BenchBase
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_) and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). This is what we call _Option 1_ below. While this process takes in total ~2 hours for _resourcestresser_ it is even longer for other benchmarks. 
 
