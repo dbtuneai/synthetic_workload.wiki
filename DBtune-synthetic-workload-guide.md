@@ -95,11 +95,25 @@ python3 loader.py --benchmark resourcestresser
 
 Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively. <br />
 
-#### Option 2 — Faster option, AWS EC2 instance provided by DBtune
-Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_ and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). To speed up the process we have created a snapshot of the _resourcestresser_ benchmark and stored it on _S3_. It takes ~10 mins to download this snapshot compared to ~2 hours for option 1. If you are using an EC2 instance provided by DBtune, you can use the snapshot by following the steps. These copy the snapshot from S3 to the EC2 instance — This copy will take about 10 minutes. Run the commands<br />
+#### Option 2 — Faster option, using cloud instances provided by DBtune
+Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first and then warm up the workload for a while so that it reaches a steady state. To speed up the process, we have created snapshots of benchmarks and stored them in cloud storage. Using these snapshots takes ~10 mins to download compared to ~2 hours for option 1.
+
+For AWS EC2 instances:
+We've created a snapshot of the *resourcestresser* benchmark (~30 minutes to load, ~90 minutes to reach steady state). If you are using an EC2 instance provided by DBtune, run these commands to copy the snapshot from S3 to your EC2 instance:<br />
 ```javascript
 sudo service postgresql stop
 sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/pg16/postgresql/ /mnt/data/postgresql/ --recursive
+sudo chmod -R 750 /mnt/data/postgresql
+sudo chown -R postgres:postgres /mnt/data/postgresql
+sudo service postgresql start
+```
+For Azure VM instances:
+We've created a snapshot of the epinions benchmark (~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
+
+```javascript
+sudo service postgresql stop
+sudo -E azcopy login --service-principal --application-id $AZCOPY_SPA_CLIENT_ID --tenant-id $AZCOPY_SPA_TENANT_ID
+sudo azcopy copy "https://benchmarksnapshots.blob.core.windows.net/snapshots/epinions/pg16/postgresql/*" /mnt/data/postgresql/ --recursive 
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
