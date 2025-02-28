@@ -9,7 +9,7 @@ Use Ubuntu 24.04 or Debian, since these are the operating systems we have setup 
 We suggest launching an _m5dn.2xlarge_ instance for this task.<br />
 
 #### Azure VM
-We suggest launching a _Standard_D4s_v3_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
+We suggest launching a _Standard_D4ads_v6_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
 
 #### Other cloud providers
 Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
@@ -79,7 +79,7 @@ For this experiment, we are using different benchmarks based on the cloud enviro
 
 - On AWS EC2 instances, we are using the *resourcestresser* benchmark, which is pre-configured to run on the *m5dn.2xlarge* instance type.
 
-- On Azure VM instances, we are using the *epinions* benchmark, which is pre-configured to run on the *StandardD4ads_v6* instance type.
+- On Azure VM instances, we are using the *epinions* benchmark, which is pre-configured to run on the *Standard_D4ads_v6* instance type.
 
 Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.
 
