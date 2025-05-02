@@ -98,7 +98,7 @@ cd benchbase-postgres
 python3 loader.py --benchmark resourcestresser
 ```
 
-Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~28 hours  and ~80 minutes to load, respectively. <br />
+Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run another benchmark. _epinions_ and _chbenchmark_ take ~12 hours  and ~80 minutes to load, respectively. <br />
 
 #### Option 2 — Faster option, using cloud instances provided by DBtune
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first and then warm up the workload for a while so that it reaches a steady state. To speed up the process, we have created snapshots of benchmarks and stored them in cloud storage. Using these snapshots takes ~10 mins to download compared to ~2 hours for option 1.
@@ -113,7 +113,7 @@ sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
 ```
 For Azure VM instances:
-We've created a snapshot of the epinions benchmark (~840 minutes to load, ~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
+We've created a snapshot of the epinions benchmark (~720 minutes to load, ~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
 
 ```javascript
 sudo service postgresql stop
