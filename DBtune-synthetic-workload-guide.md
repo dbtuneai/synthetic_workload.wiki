@@ -53,7 +53,7 @@ source setup_ubuntu_24.sh
 This script runs for about 6 minutes and automates the following steps:<br />
 * Mount the specified disk to a directory.
 * Install relevant packages for the benchmark.
-* Install PostgreSQL 16 (binaries in `/usr/bin` and libraries in `/var/lib/postgresql/16/main`).
+* Install PostgreSQL 18 (binaries in `/usr/bin` and libraries in `/var/lib/postgresql/18/main`).
 * Install the [BenchBase](https://github.com/cmu-db/benchbase) benchmarking suite.
 * Move the loader and runner BenchBase scripts, and the pre-configured config files into the BenchBase folder called _benchbase-postgres_.
 * Copy the PostgreSQL data directory to the mounted directory and set the PostgreSQL parameter data_directory accordingly.
@@ -61,7 +61,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Create a PostgreSQL user.
 
 You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/sudo_service_postgresql_status.txt) example file. Alternatively you can use `sudo systemctl status 'postgresql*`. 
-Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-16-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-16-main.log).<br /><br />
+Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-18-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-18-main.log).<br /><br />
 
 ### Step 5: Terminal multiplexer
 Use terminal multiplexer _screen_ for data loading and running the workload by running the command below — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
@@ -107,7 +107,7 @@ For AWS EC2 instances:
 We've created a snapshot of the *resourcestresser* benchmark (~30 minutes to load, ~90 minutes to reach steady state). If you are using an EC2 instance provided by DBtune, run these commands to copy the snapshot from S3 to your EC2 instance:<br />
 ```javascript
 sudo service postgresql stop
-sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/pg16/postgresql/ /mnt/data/postgresql/ --recursive
+sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/pg18/postgresql/ /mnt/data/postgresql/ --recursive
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
@@ -118,7 +118,7 @@ We've created a snapshot of the epinions benchmark (~720 minutes to load, ~120 m
 ```javascript
 sudo service postgresql stop
 sudo -E azcopy login --service-principal --application-id $AZCOPY_SPA_CLIENT_ID --tenant-id $AZCOPY_SPA_TENANT_ID
-sudo azcopy copy "https://benchmarksnapshots.blob.core.windows.net/snapshots/epinions/pg16/postgresql/*" /mnt/data/postgresql/ --recursive 
+sudo azcopy copy "https://benchmarksnapshots.blob.core.windows.net/snapshots/epinions/pg18/postgresql/*" /mnt/data/postgresql/ --recursive 
 sudo chmod -R 750 /mnt/data/postgresql
 sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
