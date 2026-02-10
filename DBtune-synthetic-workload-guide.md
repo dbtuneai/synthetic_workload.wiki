@@ -60,7 +60,7 @@ This script runs for about 6 minutes and automates the following steps:<br />
 * Set the PostgreSQL parameter _max_connections_.
 * Create a PostgreSQL user.
 
-You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/sudo_service_postgresql_status.txt) example file. Alternatively you can use `sudo systemctl status 'postgresql*`. 
+You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/sudo_service_postgresql_status.txt) example file. Alternatively you can use `sudo systemctl status 'postgresql*'`. 
 Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-18-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-18-main.log).<br /><br />
 
 ### Step 5: Terminal multiplexer
