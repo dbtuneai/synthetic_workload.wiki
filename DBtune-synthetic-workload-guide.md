@@ -33,7 +33,7 @@ export VAR=nvme1n1
 #### Azure VM
 Run the command: <br />
 ```javascript
-lsblk -o NAME,HCTL,SIZE,MOUNTPOINT | grep -i "sd"
+lsblk
 ```
 From the output check the name of the unmounted disk, i.e., sdc in this screenshot: <br />
 ![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
