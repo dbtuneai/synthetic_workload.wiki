@@ -36,7 +36,7 @@ Run the command: <br />
 lsblk
 ```
 From the output check the name of the unmounted disk, i.e., nvme1n1 in this screenshot: <br />
-![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/img.png)
+![sdc](https://github.com/dbtuneai/synthetic_workload/blob/master/new-img.png)
 <br />
 Then run the command: <br />
 ```javascript
