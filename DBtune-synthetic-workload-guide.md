@@ -41,6 +41,7 @@ From the output check the name of the unmounted disk, i.e., nvme1n1 in this scre
 
 <br />
 
+
 Then run the command: <br />
 ```javascript
 export VAR={name_of_disk}
