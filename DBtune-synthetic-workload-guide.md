@@ -5,11 +5,13 @@ This wiki is separate from the DBtune [user guide](https://docs.dbtune.com/How%2
 ## Setting up a self-managed instance with BenchBase<br />
 ### Step 1: Create a cloud instance
 Use Ubuntu 24.04 or Debian, since these are the operating systems we have setup scripts for. DBtune also supports other operating systems, see the DBtune [user guide](https://docs.dbtune.com/How%20to%20get%20started/) for more information. <br />
-#### AWS EC2
-We suggest launching an _m5dn.2xlarge_ instance for this task.<br />
 
 #### Azure VM
 We suggest launching a _Standard_D4ads_v6_ instance with an added SSD on Microsoft Azure. Attach a disk by selecting the _Create and attach a new disk_ option with disk tier _P15_, which includes a storage type called _Premium SSD LRS_, size of 256 GB and Max IOPS 1100. 
+
+#### AWS EC2
+We suggest launching an _m5dn.2xlarge_ instance for this task.<br />
+
 
 #### Other cloud providers
 Cloud providers all differ to some extent but any instance which roughly corresponds in size, e.g., CPU, RAM, disk type and IOPS, with a different cloud provider should also work for the scope of this wiki.<br /><br />
@@ -24,17 +26,17 @@ git clone https://github.com/dbtuneai/synthetic_workload.git
 ### Step 3: Mounting the disk
 Add the name of the disk you want the database on as an environment variable, so that the setup script can mount that disk to a folder.
 
+#### Azure VM
+Run the command: <br />
+```javascript
+lsblk
+```
 #### AWS EC2
 On a type-d instance, such as _m5dn.2xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
 ```javascript
 export VAR=nvme1n1
 ```
 
-#### Azure VM
-Run the command: <br />
-```javascript
-lsblk
-```
 From the output check the name of the unmounted disk, i.e., nvme1n1 in this screenshot: <br />
 
 <img src="https://raw.githubusercontent.com/dbtuneai/synthetic_workload/master/new-img.png" width="650">
