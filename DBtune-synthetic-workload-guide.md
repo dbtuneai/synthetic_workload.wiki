@@ -67,28 +67,19 @@ This script runs for about 6 minutes and automates the following steps:<br />
 You can check the PostgreSQL status using the commands `sudo service postgresql status` and validate using [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/sudo_service_postgresql_status.txt) example file. Alternatively you can use `sudo systemctl status 'postgresql*'`. 
 Additionally, you can analyze the PostgreSQL log located at `/var/log/postgresql/postgresql-18-main.log` and see an example log [here](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/var_log_postgresql_postgresql-18-main.log).<br /><br />
 
-### Step 5: Terminal multiplexer
-Use terminal multiplexer _screen_ for data loading and running the workload by running the command below — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
-```bash
-screen
-```
 
-These are helpful terminal multiplexer commands.<br />
-List all the screens: `screen -ls`<br />
-Attach the screen: `screen -r {id}`<br />
-Detach the screen: `ctrl-a + ctrl-d`<br /><br />
-
-### Step 6: Choice of benchmark
+### Step 5: Choice of benchmark
 For this experiment, we are using different benchmarks based on the cloud environment:
 
-- On AWS EC2 instances, we are using the *resourcestresser* benchmark, which is pre-configured to run on the *m5dn.2xlarge* instance type.
-
 - On Azure VM instances, we are using the *epinions* benchmark, which is pre-configured to run on the *Standard_D4ads_v6* instance type.
+
+- On AWS EC2 instances, we are using the *resourcestresser* benchmark, which is pre-configured to run on the *m5dn.2xlarge* instance type.
 
 Guidelines for choosing the benchmark settings and their downsides, as well as a description of all the available benchmarks in [BenchBase](https://github.com/cmu-db/benchbase) can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.
 
 For guidelines on how to use this repo with a different cloud instance can be found in [this](https://github.com/dbtuneai/synthetic_workload/wiki/Choosing-the-BenchBase-benchmark) wiki.  <br /><br />
-### Step 7: Load synthetic data from BenchBase
+
+### Step 6: Load synthetic data from BenchBase
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first (~30 minutes for _resourcestresser_) and then warmup the workload for a while so that the workload reaches the steady state (~90 minutes for _resourcestresser_). This is what we call _Option 1_ below. While this process takes in total ~2 hours for _resourcestresser_ it is even longer for other benchmarks. 
 
 To speed up the process, we have created a snapshot of the resourcestresser benchmark and stored it on S3. It takes ~10 minutes to download this snapshot, compared to ~2 hours for _Option 1_. If you are using an EC2 instance provided by DBtune, you can use this snapshot directly by following _Option 2_ below.
@@ -107,15 +98,6 @@ Replace _resourcestresser_ with `epinions` or `chbenchmark`, if you wish to run 
 #### Option 2 — Faster option, using cloud instances provided by DBtune
 Getting the database workload using [BenchBase](https://github.com/cmu-db/benchbase) ready to be used is time consuming. This is because we need to load the data first and then warm up the workload for a while so that it reaches a steady state. To speed up the process, we have created snapshots of benchmarks and stored them in cloud storage. Using these snapshots takes ~10 mins to download compared to ~2 hours for option 1.
 
-For AWS EC2 instances:
-We've created a snapshot of the *resourcestresser* benchmark (~30 minutes to load, ~90 minutes to reach steady state). If you are using an EC2 instance provided by DBtune, run these commands to copy the snapshot from S3 to your EC2 instance:<br />
-```javascript
-sudo service postgresql stop
-sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/pg18/postgresql/ /mnt/data/postgresql/ --recursive
-sudo chmod -R 750 /mnt/data/postgresql
-sudo chown -R postgres:postgres /mnt/data/postgresql
-sudo service postgresql start
-```
 For Azure VM instances:
 We've created a snapshot of the epinions benchmark (~720 minutes to load, ~120 minutes to reach steady state). If you are using an Azure VM instance provided by DBtune, run these commands to copy the snapshot from Azure blob storage to your VM instance:<br />
 
@@ -128,8 +110,37 @@ sudo chown -R postgres:postgres /mnt/data/postgresql
 sudo service postgresql start
 ```
 
+For AWS EC2 instances:
+We've created a snapshot of the *resourcestresser* benchmark (~30 minutes to load, ~90 minutes to reach steady state). If you are using an EC2 instance provided by DBtune, run these commands to copy the snapshot from S3 to your EC2 instance:<br />
+```javascript
+sudo service postgresql stop
+sudo aws s3 cp s3://benchmarks-sql-dump/resourcestresser/pg18/postgresql/ /mnt/data/postgresql/ --recursive
+sudo chmod -R 750 /mnt/data/postgresql
+sudo chown -R postgres:postgres /mnt/data/postgresql
+sudo service postgresql start
+```
+
+### Step 7: Terminal multiplexer
+Use terminal multiplexer _screen_ for data loading and running the workload by running the command below — It will be useful if you want to disconnect while the benchmark is running and the tuning is being performed. 
+```bash
+screen
+```
+
+These are helpful terminal multiplexer commands.<br />
+List all the screens: `screen -ls`<br />
+Attach the screen: `screen -r {id}`<br />
+Detach the screen: `ctrl-a + ctrl-d`<br /><br />
+
 ### Step 8: Run the synthetic workload 
 Run the _runner.py_ command from the _benchbase-postgres_ folder to run the appropriate benchmark for your cloud provider:
+
+For Azure VM instances (epinions benchmark):
+```javascript
+cd benchbase-postgres
+python3 runner.py --benchmark epinions
+```
+You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_epinions.txt) log. <br />
+
 
 For AWS EC2 instances (resourcestresser benchmark):
 ```javascript
@@ -138,12 +149,6 @@ python3 runner.py --benchmark resourcestresser
 ```
 You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_resourcestresser.txt) log. <br />
 
-For Azure VM instances (epinions benchmark):
-```javascript
-cd benchbase-postgres
-python3 runner.py --benchmark epinions
-```
-You can check that the script is running correctly by checking your output with [this](https://github.com/dbtuneai/synthetic_workload/blob/master/logs/python_runner.py_--benchmark_epinions.txt) log. <br />
 
 ### Step 9: Detach the terminal
 Detach the terminal after starting the workload by pressing: <br />
