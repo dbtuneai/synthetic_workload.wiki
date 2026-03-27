@@ -31,6 +31,17 @@ Run the command: <br />
 ```javascript
 lsblk
 ```
+
+From the output check the name of the unmounted disk, i.e., nvme1n1 in this screenshot: <br />
+
+<img src="https://raw.githubusercontent.com/dbtuneai/synthetic_workload/master/new-img.png" width="650">
+
+<br />
+Then run the command: <br />
+```javascript
+export VAR=nvme1n1
+```
+
 #### AWS EC2
 On a type-d instance, such as _m5dn.2xlarge_, the disk name will be _nvme1n1_, you can check with the command `lsblk`. Then run:<br />
 ```javascript
